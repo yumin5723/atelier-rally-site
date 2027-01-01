@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Chrono — Mechanical Speedometer &amp; Roadbook</title>
+  <meta name="description" content="A tactile mechanical driving instrument cluster and private roadbook for iPhone, iPad, iPhone Duo, and CarPlay. 100% local, zero subscriptions." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-finish="cobalt">
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="Atelier Chrono App Icon" />
+        <span class="brand-name">Atelier Chrono</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#architectures" data-en="Architectures" data-zh="三套仪表架构">Architectures</a>
+        <a href="#roadbook" data-en="Roadbook" data-zh="自驾路书">Roadbook</a>
+        <a href="#privacy" data-en="Privacy" data-zh="隐私与买断">Privacy</a>
+        <a href="support.html" data-en="Support" data-zh="技术支持">Support</a>
+      </nav>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch Language">中文</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            <span data-en="iPhone · iPad · iPhone Duo · CarPlay" data-zh="iPhone · iPad · iPhone Duo · CarPlay">iPhone · iPad · iPhone Duo · CarPlay</span>
+          </div>
+          <h1 data-en="A real driving instrument, not another dashboard widget." data-zh="一块真实的机械驾驶仪表，外加完全私密的自驾路书。">A real driving instrument, not another dashboard widget.</h1>
+          <p class="hero-sub" data-en="Atelier Chrono pairs real GPS velocity, 3-axis G-Force, barometric altitude, and live topographic maps with a tactile personal roadbook—100% on-device, one-time purchase." data-zh="由设备真实 GPS 车速、三轴 G 值、气压海拔与实景地形地图驱动。三套风格、九款材质，无账号、无订阅、完全本地存储。">
+            Atelier Chrono pairs real GPS velocity, 3-axis G-Force, barometric altitude, and live topographic maps with a tactile personal roadbook—100% on-device, one-time purchase.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#download" data-en="Coming to the App Store" data-zh="即将登陆 App Store">Coming to the App Store</a>
+            <a class="btn-secondary" href="#architectures" data-en="Explore 9 Finishes" data-zh="预览九款材质">Explore 9 Finishes</a>
+          </div>
+          <div class="hero-specs">
+            <span data-en="One-Time Purchase" data-zh="一次买断 · 全平台通用">One-Time Purchase</span>
+            <span data-en="Zero Subscriptions" data-zh="无订阅 · 无广告">Zero Subscriptions</span>
+            <span data-en="Metric &amp; Imperial" data-zh="公制 / 英制双单位">Metric &amp; Imperial</span>
+            <span data-en="Private iCloud Sync" data-zh="可选私人 iCloud 同步">Private iCloud Sync</span>
+          </div>
+        </div>
+
+        <!-- Interactive Cockpit Preview -->
+        <div class="cockpit-stage" aria-label="Interactive Atelier Chrono Preview">
+          <div class="cockpit-top">
+            <span id="active-finish-label">MODERN ATELIER · COBALT</span>
+            <div class="status-pills">
+              <span class="status-pill"><span class="lamp gps"></span>GPS</span>
+              <span class="status-pill"><span class="lamp rec"></span>REC</span>
+            </div>
+          </div>
+
+          <div class="cockpit-split">
+            <div class="dial-panel">
+              <div class="dial-svg-wrap">
+                <svg class="dial-svg" viewBox="0 0 200 200" role="img" aria-label="Live Speedometer">
+                  <!-- Outer hairline ring -->
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" />
+                  <!-- 270 deg track arc -->
+                  <path d="M 38 162 A 88 88 0 1 1 162 162" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" />
+                  <!-- Accent tick marks -->
+                  <g stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5">
+                    <line x1="100" y1="14" x2="100" y2="24" />
+                    <line x1="186" y1="100" x2="176" y2="100" />
+                    <line x1="14" y1="100" x2="24" y2="100" />
+                    <line x1="160" y1="40" x2="153" y2="47" />
+                    <line x1="40" y1="40" x2="47" y2="47" />
+                  </g>
+                  <!-- Animated Needle -->
+                  <g id="demo-needle" transform="rotate(-40 100 100)">
+                    <line x1="100" y1="106" x2="100" y2="28" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="100" cy="100" r="5.5" fill="var(--accent)" />
+                  </g>
+                  <!-- Digital Readout -->
+                  <text id="demo-speed" x="100" y="142" text-anchor="middle" fill="currentColor" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="600">68</text>
+                  <text x="100" y="159" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="2">KM/H</text>
+                </svg>
+              </div>
+              <div class="dial-footer">
+                <div>
+                  <div class="mini-stat-label">PEAK G</div>
+                  <div id="demo-gforce" class="mini-stat-value">0.18 G</div>
+                </div>
+                <div>
+                  <div class="mini-stat-label">ALTITUDE</div>
+                  <div id="demo-alt" class="mini-stat-value">482 M</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-panel">
+              <svg class="map-svg" viewBox="0 0 240 190" role="img" aria-label="Topographic Roadbook Route">
+                <!-- Contour grid lines -->
+                <g stroke="var(--map-line)" fill="none" stroke-width="1">
+                  <path d="M 0 38 Q 70 18 140 44 T 240 30" />
+                  <path d="M 0 82 Q 80 62 150 92 T 240 74" />
+                  <path d="M 0 132 Q 65 110 135 142 T 240 124" />
+                  <path d="M 0 170 Q 95 150 170 176 T 240 162" />
+                </g>
+                <!-- Mountain pass route -->
+                <path d="M 46 158 C 72 132, 84 114, 114 96 C 142 80, 152 60, 186 38" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Start / Waymark / Finish Hollow Rings -->
+                <circle cx="46" cy="158" r="5" fill="var(--map-bg)" stroke="var(--ink)" stroke-width="2" />
+                <text x="58" y="162" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1">START</text>
+                <circle cx="114" cy="96" r="4.5" fill="var(--map-bg)" stroke="var(--accent)" stroke-width="2" />
+                <text x="125" y="100" fill="var(--muted)" font-family="ui-monospace, monospace" font-size="8">PASS #01</text>
+                <circle cx="186" cy="38" r="5" fill="var(--map-bg)" stroke="var(--ink)" stroke-width="2" />
+                <text x="136" y="42" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1">FINISH</text>
+              </svg>
+              <div class="map-caption">
+                <span>ROADBOOK · LIVE</span>
+                <span>18.4 KM · +420 M</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finish Switcher -->
+          <div class="swatch-bar" role="group" aria-label="Switch Instrument Finish">
+            <button class="swatch-btn active" type="button" data-finish="cobalt"><span class="swatch-chip" style="background:#122444"></span>Cobalt</button>
+            <button class="swatch-btn" type="button" data-finish="porcelain"><span class="swatch-chip" style="background:#efece6"></span>Porcelain</button>
+            <button class="swatch-btn" type="button" data-finish="giallo"><span class="swatch-chip" style="background:#e5c148"></span>Giallo</button>
+            <button class="swatch-btn" type="button" data-finish="chalk"><span class="swatch-chip" style="background:#e2dfd7"></span>Chalk</button>
+            <button class="swatch-btn" type="button" data-finish="obsidian"><span class="swatch-chip" style="background:#15171a"></span>Obsidian</button>
+            <button class="swatch-btn" type="button" data-finish="walnut"><span class="swatch-chip" style="background:#36271e"></span>Walnut</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Architectures -->
+    <section id="architectures" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker"><span class="kicker-dot"></span><span data-en="Three Architectures · Nine Finishes" data-zh="三套仪表架构 · 九款材质">Three Architectures · Nine Finishes</span></div>
+          <h2 data-en="Built with real materials, typography, and sensor physics." data-zh="三种截然不同的工业美学，拒绝换皮。">Built with real materials, typography, and sensor physics.</h2>
+          <p data-en="Every cockpit skin adapts its dial geometry, map tint, roadbook editorial layout, and haptic feedback—from flat Swiss typography to machined industrial plates." data-zh="从平面瑞士排版、四角机加工螺丝工业面板到温润胡桃木机械表圈，每套主题都同步重塑仪表、地图色调与路书版式。">
+            Every cockpit skin adapts its dial geometry, map tint, roadbook editorial layout, and haptic feedback—from flat Swiss typography to machined industrial plates.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="arch-card">
+            <div>
+              <div class="arch-tag">ARCHITECTURE 01</div>
+              <h3>Modern Atelier</h3>
+              <p data-en="Open frameless 270° speed dial, 1px Swiss hairlines, linear compass, and a muted color-matched topographic map with zero visual clutter." data-zh="无框 270° 极简表盘、物理 1px 细线网格、线性罗盘与同色系低饱和地形图，纯粹克制。">
+                Open frameless 270° speed dial, 1px Swiss hairlines, linear compass, and a muted color-matched topographic map with zero visual clutter.
+              </p>
+            </div>
+            <div class="finish-list">
+              <span class="finish-pill">Midnight Cobalt</span>
+              <span class="finish-pill">Porcelain Silver</span>
+              <span class="finish-pill">Giallo Modena</span>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="arch-tag">ARCHITECTURE 02</div>
+              <h3>Field Modular</h3>
+              <p data-en="Four-screw CNC-machined industrial panels, flush recessed cavities, 14-segment LED telemetry strips, and a precision G-Force radar." data-zh="四角机加工螺丝工业面板、内凹 14 段 LED 遥测读数条与圆形 G 值雷达，致敬经典工业仪器。">
+                Four-screw CNC-machined industrial panels, flush recessed cavities, 14-segment LED telemetry strips, and a precision G-Force radar.
+              </p>
+            </div>
+            <div class="finish-list">
+              <span class="finish-pill">Chalk Aluminum</span>
+              <span class="finish-pill">Obsidian Stealth</span>
+              <span class="finish-pill">Safari Olive</span>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="arch-tag">ARCHITECTURE 03</div>
+              <h3>Classic GT</h3>
+              <p data-en="Warm analog bezels, leather and burl walnut fascia textures, mechanical rolling odometer drums, and a dedicated heritage roadbook deck." data-zh="温润金属表圈、胡桃木与荔枝纹皮革面板、机械滚轮总里程表，致敬经典 GT 巡航跑车。">
+                Warm analog bezels, leather and burl walnut fascia textures, mechanical rolling odometer drums, and a dedicated heritage roadbook deck.
+              </p>
+            </div>
+            <div class="finish-list">
+              <span class="finish-pill">Burl Walnut</span>
+              <span class="finish-pill">Espresso Leather</span>
+              <span class="finish-pill">Brushed Titanium</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadbook & Capabilities -->
+    <section id="roadbook" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker"><span class="kicker-dot"></span><span data-en="Roadbook &amp; Multi-Screen" data-zh="私人路书与全端原生适配">Roadbook &amp; Multi-Screen</span></div>
+          <h2 data-en="Every drive becomes a quiet, permanent memory." data-zh="每一段自驾，都沉淀成完整可回看的公路档案。">Every drive becomes a quiet, permanent memory.</h2>
+          <p data-en="Log drives automatically or manually, stamp waymarks along the way, and revisit full-screen topographic replays with elevation curves and local weather." data-zh="支持自动或手动归档，起终点自动成为可编辑 Mark，随时补充照片、文字笔记与当时当地的气象遥测。">
+            Log drives automatically or manually, stamp waymarks along the way, and revisit full-screen topographic replays with elevation curves and local weather.
+          </p>
+        </div>
+
+        <div class="swiss-grid">
+          <div class="swiss-cell">
+            <div class="swiss-cell-num">01 / WAYMARKS</div>
+            <h3 data-en="Automatic Start, Finish &amp; One-Tap Marks" data-zh="自动起终点锚点与行驶中一键打点">Automatic Start, Finish &amp; One-Tap Marks</h3>
+            <p data-en="Departure and arrival points automatically become editable waymarks, alongside mid-drive marks with uncropped photos, notes, altitude, speed, and coordinates." data-zh="出发与抵达自动生成可编辑锚点，行驶中一键打点并泛起双层涟漪；随时补充无裁切原图与笔记。">
+              Departure and arrival points automatically become editable waymarks, alongside mid-drive marks with uncropped photos, notes, altitude, speed, and coordinates.
+            </p>
+          </div>
+
+          <div class="swiss-cell">
+            <div class="swiss-cell-num">02 / TELEMETRY</div>
+            <h3 data-en="Elevation Curves &amp; WeatherKit Atmosphere" data-zh="海拔剖面曲线与 Apple WeatherKit 气象">Elevation Curves &amp; WeatherKit Atmosphere</h3>
+            <p data-en="Inspect full route geometry, climb profiles, average/top speed, peak G-Force, and real local weather snapshots with automatic place-name trip titles." data-zh="完整记录距离、均速、极速、峰值 G 值、累计爬升与实时天气，并按路线地名自动生成路书标题（支持原地修改）。">
+              Inspect full route geometry, climb profiles, average/top speed, peak G-Force, and real local weather snapshots with automatic place-name trip titles.
+            </p>
+          </div>
+
+          <div class="swiss-cell">
+            <div class="swiss-cell-num">03 / FORM FACTORS</div>
+            <h3 data-en="iPhone, iPad &amp; Foldable Dual-Screen" data-zh="直板 iPhone、iPad 与折叠双屏原生适配">iPhone, iPad &amp; Foldable Dual-Screen</h3>
+            <p data-en="Purpose-built layouts for candybar iPhone, iPad, and iPhone Duo—seamlessly transitioning between the unfolded split cockpit and the closed external screen." data-zh="针对直板机、iPad 与 iPhone Duo 折叠双屏分别打磨：展开为双栏沉浸仪表，闭合为独立外屏与右侧安全操作栏。">
+              Purpose-built layouts for candybar iPhone, iPad, and iPhone Duo—seamlessly transitioning between the unfolded split cockpit and the closed external screen.
+            </p>
+          </div>
+
+          <div class="swiss-cell">
+            <div class="swiss-cell-num">04 / CARPLAY &amp; LIVE ACTIVITIES</div>
+            <h3 data-en="CarPlay Driving Task &amp; Lock Screen" data-zh="CarPlay 驾驶界面与锁屏实时活动">CarPlay Driving Task &amp; Lock Screen</h3>
+            <p data-en="Connect to CarPlay for distraction-minimized trip telemetry while your phone switches to Pure Gauge mode, plus Live Activities on Lock Screen and Dynamic Island." data-zh="连接 CarPlay 即可在车机查看简洁遥测与路书，手机同步切换纯粹大仪表；记录期间自动点亮锁屏与灵动岛实时活动。">
+              Connect to CarPlay for distraction-minimized trip telemetry while your phone switches to Pure Gauge mode, plus Live Activities on Lock Screen and Dynamic Island.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Manifesto -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="manifesto" id="download">
+          <div>
+            <div class="kicker"><span class="kicker-dot"></span><span data-en="Private By Design" data-zh="完全本地 · 隐私优先">Private By Design</span></div>
+            <h2 data-en="Your roads belong only to you." data-zh="你走过的路，只属于你自己。">Your roads belong only to you.</h2>
+            <p data-en="Atelier Chrono stores every route, photo, and note locally on your device. Enable optional iCloud Sync to keep your roadbooks synced strictly inside your private Apple Account—with zero developer servers, zero analytics, and zero subscriptions." data-zh="所有行程轨迹、打点照片与笔记均保存在本机。开启可选 iCloud 同步后仅在你个人的 Apple 账户内加密同步——无开发者服务器、无第三方统计、买断制永久使用。">
+              Atelier Chrono stores every route, photo, and note locally on your device. Enable optional iCloud Sync to keep your roadbooks synced strictly inside your private Apple Account—with zero developer servers, zero analytics, and zero subscriptions.
+            </p>
+          </div>
+          <div class="manifesto-metrics">
+            <div class="metric-box">
+              <strong>0</strong>
+              <span data-en="Trackers &amp; Ads" data-zh="第三方追踪与广告">Trackers &amp; Ads</span>
+            </div>
+            <div class="metric-box">
+              <strong>100%</strong>
+              <span data-en="On-Device / iCloud" data-zh="本地与私人 iCloud">On-Device / iCloud</span>
+            </div>
+            <div class="metric-box">
+              <strong>9</strong>
+              <span data-en="Crafted Finishes" data-zh="精细材质皮肤">Crafted Finishes</span>
+            </div>
+            <div class="metric-box">
+              <strong>1×</strong>
+              <span data-en="Universal Buyout" data-zh="一次买断全端通用">Universal Buyout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2027 Atelier Chrono · Wanglei Liu</div>
+      <div class="footer-links">
+        <a href="privacy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+        <a href="support.html" data-en="Support" data-zh="技术支持">Support</a>
+        <a href="https://github.com/yumin5723/atelier-rally-site" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
